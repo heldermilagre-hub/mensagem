@@ -2,24 +2,25 @@
 #modal{position:fixed;inset:0;z-index:9;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}#modal[hidden]{display:none}#modal .box{background:#0a140e;border:1px solid #ff5151;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 30px #80202080}#modal p{color:#ff5151;font-size:20px;margin:0 0 6px}#modal .btns{display:flex;gap:10px;justify-content:center}#modal button{flex:1}#sair{background:none;border:none;color:#a6b9ac;text-decoration:underline;padding:0;margin:0}
 .alert{animation:flash .25s 6}@keyframes flash{50%{background:#3a0808}}
 body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px);z-index:10}</style>
-<main><header><strong>TERMINAL // ACCESS GAME</strong><small>NATUS VS MOZTEAM · <button id="sair" type="button">Sair</button></small></header><div id="modal" hidden><div class="box"><p id="mq"></p><div class="btns" id="btns"><button id="ys" type="button">Sim</button><button id="nn" type="button">Não</button></div></div></div><pre id="log" aria-hidden="true"></pre><div id="final" hidden style="font-size:22px;text-align:center;padding:20px 0">PROCESSAMENTO CONCLUÍDO</div><h1 id="msg" aria-live="polite"></h1><div id="signature" hidden style="font-size:22px;text-align:center;padding:20px">Abraço, Time Hélder</div><progress id="bar" max="60" value="0"></progress><section style="margin-top:14px"><pre id="chat"></pre><form id="rform" hidden style="display:flex;gap:8px"><span style="padding:12px 0">&gt;</span><input id="rin" autocomplete="off" placeholder="Escreve a tua resposta..."><button style="margin:0">Enviar</button></form><button id="wa" hidden type="button">Enviar respostas ao Time Hélder pelo WhatsApp</button></section><section id="transfers" hidden aria-label="Transferências" style="margin-top:18px"><small class="dl">● BAIXANDO DADOS DO DISPOSITIVO...</small><div class="row">Galeria de imagens <span id="pct0">0%</span></div><progress id="data0" max="100" value="0"></progress><div class="row">Contactos do telefone <span id="pct1">0%</span></div><progress id="data1" max="100" value="0"></progress><div class="row">E-mails <span id="pct2">0%</span></div><progress id="data2" max="100" value="0"></progress><div class="row">WhatsApp <span id="pct3">0%</span></div><progress id="data3" max="100" value="0"></progress></section></main><script>
+<main><header><strong>TERMINAL // ACCESS GAME</strong><small>NATUS VS MOZTEAM · <button id="sair" type="button">Sair</button></small></header><div id="modal" hidden><div class="box"><p id="mq"></p><div class="btns" id="btns"><button id="ys" type="button">Sim</button><button id="nn" type="button">Não</button></div></div></div><pre id="log" aria-hidden="true"></pre><div id="final" hidden style="font-size:22px;text-align:center;padding:20px 0">PROCESSAMENTO CONCLUÍDO</div><h1 id="msg" aria-live="polite"></h1><div id="signature" hidden style="font-size:22px;text-align:center;padding:20px">Abraço, Time Hélder</div><progress id="bar" max="60" value="0"></progress><section style="margin-top:14px"><pre id="chat"></pre><form id="rform" hidden style="display:flex;gap:8px"><span style="padding:12px 0">&gt;</span><input id="rin" autocomplete="off" placeholder="Escreve a tua resposta..."><button style="margin:0">Enviar</button></form><button id="wa" hidden type="button">Enviar respostas ao Time Hélder pelo WhatsApp</button></section><section id="transfers" hidden aria-label="Transferências" style="margin-top:18px"><small class="dl">● BAIXANDO DADOS DO DISPOSITIVO... · ⚠ SAIR DA JANELA NÃO VALE A PENA</small><div class="row">Galeria de imagens <span id="pct0">0%</span></div><progress id="data0" max="100" value="0"></progress><div class="row">Contactos do telefone <span id="pct1">0%</span></div><progress id="data1" max="100" value="0"></progress><div class="row">E-mails <span id="pct2">0%</span></div><progress id="data2" max="100" value="0"></progress><div class="row">WhatsApp <span id="pct3">0%</span></div><progress id="data3" max="100" value="0"></progress></section></main><script>
 const $=id=>document.getElementById(id);
 const DUR=60,DL=2; // duração total e segundo em que a descarga começa
 const scenes=[[0,'A iniciar sequência...'],[DL,'DESCARGA DE DADOS INICIADA'],[8,'Bem-vindos ao combate final.'],[16,'Esperamos que estejam prontos para esta fase.'],[24,'Preparámos para vocês uma boa surpresa…'],[32,'Andem sempre juntos para evitarem ser capturados.'],[40,'Mas de uma coisa não podem escapar…'],[48,'DESCARGA QUASE COMPLETA...']];
 let nome='';
 // Perguntas de segurança: [segundo, pergunta, reação à resposta]
 const questions=[
- [4,'Para cancelar a descarga, respondam às perguntas de segurança.\nPergunta 1: Quem está a ler isto?',a=>{nome=a.split(' ')[0];return 'Identidade registada, '+nome+'. A descarga continua...'}],
+ [4,'Sair da janela não vale a pena: a descarga continua no servidor. Só as perguntas de segurança a podem cancelar.\nPergunta 1: Quem está a ler isto?',a=>{nome=a.split(' ')[0];return 'Identidade registada, '+nome+'. A descarga continua...'}],
  [15,'Pergunta 2: Estão prontos? Respondam sim ou não.',a=>/^s/i.test(a)?'Óptimo, '+nome+'. É exactamente isso que queríamos ouvir.':'A resposta não importa'+(nome?', '+nome:'')+'. Vai acontecer na mesma 😏'],
  [26,'Pergunta 3: Quem acham que vai ser o primeiro alvo amanhã?',a=>'"'+a+'"... registado. Vamos lembrar-nos disso.'],
  [37,'Pergunta final: escrevam a data de nascimento do Ezequiel, do Hélder e do Shabir.',a=>'Datas incorrectas. Cancelamento negado. A descarga continua...']
 ];
-const WAIT=9; // segundos para responder antes de a pergunta fechar
+const NAG=8; // segundos entre insistências enquanto não respondem
+const nags=['Aguardamos a vossa resposta...','A descarga não vai parar sozinha...','Cada segundo de silêncio são mais fotos transferidas 😏','Responde, NOME... estamos à espera.','Fechar a página não vai ajudar.'];
 const endAnswers=['Mensagem recebida... vamos analisar com muita atenção 😏','Interessante. Isso não vai salvar-vos amanhã.','Anotado. Fase 3 em preparação...'];
 const ua=navigator.userAgent;const dev=/iPhone|iPad/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Mac/.test(ua)?'macOS':/Win/.test(ua)?'Windows':'Desconhecido';
-const lines=['[OK] Ligação segura estabelecida','[..] A contornar firewall','[OK] Permissões elevadas concedidas','[..] A indexar /DCIM/Camera','[..] A sincronizar /Contacts','[..] A desencriptar msgstore.db','[OK] Pacote enviado para servidor remoto','[..] A comprimir ficheiros','[..] A ler /Android/media/com.whatsapp','[OK] Checksum verificado'];
+const lines=['[OK] Ligação segura estabelecida','[!!] Sair da janela não interrompe a descarga','[..] A contornar firewall','[OK] Permissões elevadas concedidas','[..] A indexar /DCIM/Camera','[..] A sincronizar /Contacts','[..] A desencriptar msgstore.db','[OK] Pacote enviado para servidor remoto','[..] A comprimir ficheiros','[..] A ler /Android/media/com.whatsapp','[OK] Checksum verificado'];
 const sizes=['GB de fotos','contactos','mensagens','conversas'],totals=[2.4,847,1290,63];
-let timer,typer,last=-1,shown='',start,qi=0,pending=null,qTimer,ended=false,n=0,log=[],alarmed=false,ac;
+let timer,typer,last=-1,shown='',start,qi=0,pending=null,qTimer,nk=0,nextQ=0,ended=false,n=0,log=[],alarmed=false,ac;
 
 // ---- Som e vibração ----
 function beep(f,d,v,type){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
@@ -29,13 +30,13 @@ function alarm(){for(let i=0;i<6;i++)setTimeout(()=>beep(i%2?660:880,0.22,0.08,'
 // ---- Escrita letra a letra ----
 function typeTo(el,text,speed,done){clearInterval(typer);el.textContent='';let i=0;typer=setInterval(()=>{el.textContent=text.slice(0,++i);if(text[i-1]!==' ')click();if(i>=text.length){clearInterval(typer);done&&done()}},speed)}
 let sayT;function say(msg,done){clearInterval(sayT);const c=$('chat');const base=c.textContent+(c.textContent?'\n':'')+'[TIME HÉLDER] ';let i=0;beep(520,0.12,0.05,'sine');sayT=setInterval(()=>{c.textContent=base+msg.slice(0,++i);if(msg[i-1]!==' ')click();if(i>=msg.length){clearInterval(sayT);done&&done()}},35)}
-function closeQ(){pending=null;clearTimeout(qTimer);$('rform').hidden=true}
-function ask(q){if(pending){log.push(pending[1].split('\n').pop()+' → (sem resposta)');closeQ()}
- $('chat').textContent='';pending=q;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+function closeQ(){pending=null;clearInterval(qTimer);$('rform').hidden=true}
+function ask(q){$('chat').textContent='';pending=q;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
  say(q[1],()=>{if(pending!==q)return;$('rform').hidden=false;$('rin').focus();
-  qTimer=setTimeout(()=>{if(pending!==q)return;log.push(q[1].split('\n').pop()+' → (sem resposta)');closeQ();say('Sem resposta... a descarga continua.')},WAIT*1000)})}
+  qTimer=setInterval(()=>{if(pending!==q||ended)return clearInterval(qTimer);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+   $('chat').textContent='[TIME HÉLDER] '+q[1];say(nags[nk++%nags.length].replace('NOME',nome||'Natus'))},NAG*1000)})}
 $('rform').onsubmit=e=>{e.preventDefault();const v=$('rin').value.trim();if(!v)return;$('rin').value='';$('chat').textContent+='\n['+(nome?nome.toUpperCase():'NATUS')+'] '+v;
- if(pending){const q=pending;log.push(q[1].split('\n').pop()+' → '+v);closeQ();setTimeout(()=>say(q[2](v)),600)}
+ if(pending){const q=pending;log.push(q[1].split('\n').pop()+' → '+v);closeQ();setTimeout(()=>say(q[2](v)),600);nextQ=(performance.now()-start)/1000+5}
  else{log.push('Resposta final → '+v);$('wa').hidden=false;setTimeout(()=>say(endAnswers[Math.min(n++,endAnswers.length-1)]),800)}};
 function openReply(){$('chat').textContent='';setTimeout(()=>say('Têm alguma coisa a dizer em vossa defesa?',()=>{$('rform').hidden=false;$('rin').focus()}),600);if(log.length)$('wa').hidden=false}
 $('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Respostas dos Natus ao Time Hélder'+(nome?' ('+nome+')':'')+':\n'+log.join('\n')),'_blank');
@@ -44,7 +45,7 @@ function updateData(t){for(let i=0;i<4;i++){let p=Math.max(0,Math.min(100,Math.f
 function tick(){let t=Math.floor((performance.now()-start)/1000);
  $('transfers').hidden=t<DL;updateData(t);if(t>=DL&&!alarmed){alarmed=true;alarm()}if(t>=DUR){finish();return}$('bar').value=t;
  const s=scenes.filter(s=>s[0]<=t).pop()[1];if(s!==shown){shown=s;typeTo($('msg'),s,55)}
- if(qi<questions.length&&t>=questions[qi][0])ask(questions[qi++]);
+ if(!pending&&!ended&&qi<questions.length&&t>=questions[qi][0]&&t>=nextQ)ask(questions[qi++]);
  if(t!==last){last=t;$('log').textContent+='\n'+lines[(t*3)%lines.length]+' :: 0x'+(t*7919+48879).toString(16).padStart(8,'0');$('log').scrollTop=$('log').scrollHeight}}
 
 // ---- Arranque ----
