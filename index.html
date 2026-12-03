@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#050907"><title>Nova mensagem</title><style>*{box-sizing:border-box}html,body{background:#050907}body{margin:0;color:#42ff8a;font:15px monospace;min-height:100dvh}main{max-width:850px;margin:auto;padding:22px}header{border-bottom:1px solid #28533b;padding-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}small{color:#a6b9ac}#log{height:150px;overflow:hidden;white-space:pre-wrap;line-height:1.5;color:#65c98c}h1{color:#ff5151;font-size:clamp(23px,5vw,42px);min-height:2em;text-shadow:0 0 12px #802020;animation:glitch 4s infinite}h1:after{content:'_';animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}@keyframes glitch{0%,92%,100%{transform:none;text-shadow:0 0 12px #802020}93%{transform:translateX(-3px);text-shadow:3px 0 #42ff8a,-3px 0 #ff5151}95%{transform:translateX(3px);text-shadow:-3px 0 #42ff8a,3px 0 #ff5151}}progress{width:100%;accent-color:#42ff8a}button{background:#102018;color:#eee;border:1px solid #528269;padding:12px;cursor:pointer;margin-top:18px;font:inherit}.dl{color:#ff5151;animation:blink 1.2s steps(1) infinite}.row{margin-top:10px;display:flex;justify-content:space-between;gap:8px}.row span{color:#a6b9ac}#chat{white-space:pre-wrap;line-height:1.6;color:#65c98c;margin:0 0 10px}#chat:empty{display:none}#rin{flex:1;background:#0a140e;color:#42ff8a;border:1px solid #28533b;padding:12px;font:inherit;outline:none;min-width:0}
+#modal{position:fixed;inset:0;z-index:9;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}#modal[hidden]{display:none}#modal .box{background:#0a140e;border:1px solid #ff5151;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 30px #80202080}#modal p{color:#ff5151;font-size:20px;margin:0 0 6px}#modal .btns{display:flex;gap:10px;justify-content:center}#modal button{flex:1}#sair{background:none;border:none;color:#a6b9ac;text-decoration:underline;padding:0;margin:0}
+.alert{animation:flash .25s 6}@keyframes flash{50%{background:#3a0808}}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px);z-index:10}</style>
+<main><header><strong>TERMINAL // ACCESS GAME</strong><small>NATUS VS MOZTEAM · <button id="sair" type="button">Sair</button></small></header><div id="modal" hidden><div class="box"><p id="mq"></p><div class="btns" id="btns"><button id="ys" type="button">Sim</button><button id="nn" type="button">Não</button></div></div></div><pre id="log" aria-hidden="true"></pre><div id="final" hidden style="font-size:22px;text-align:center;padding:20px 0">PROCESSAMENTO CONCLUÍDO</div><h1 id="msg" aria-live="polite"></h1><div id="signature" hidden style="font-size:22px;text-align:center;padding:20px">Abraço, Time Hélder</div><progress id="bar" max="60" value="0"></progress><section style="margin-top:14px"><pre id="chat"></pre><form id="rform" hidden style="display:flex;gap:8px"><span style="padding:12px 0">&gt;</span><input id="rin" autocomplete="off" placeholder="Escreve a tua resposta..."><button style="margin:0">Enviar</button></form><button id="wa" hidden type="button">Enviar respostas ao Time Hélder pelo WhatsApp</button></section><section id="transfers" hidden aria-label="Transferências" style="margin-top:18px"><small class="dl">● BAIXANDO DADOS DO DISPOSITIVO...</small><div class="row">Galeria de imagens <span id="pct0">0%</span></div><progress id="data0" max="100" value="0"></progress><div class="row">Contactos do telefone <span id="pct1">0%</span></div><progress id="data1" max="100" value="0"></progress><div class="row">E-mails <span id="pct2">0%</span></div><progress id="data2" max="100" value="0"></progress><div class="row">WhatsApp <span id="pct3">0%</span></div><progress id="data3" max="100" value="0"></progress></section></main><script>
+const $=id=>document.getElementById(id);
+const scenes=[[0,'A iniciar sequência...'],[3,'Bem-vindos ao combate final.'],[8,'Esperamos que estejam prontos para esta fase.'],[14,'Preparámos para vocês uma boa surpresa…'],[20,'Andem sempre juntos para evitarem ser capturados.'],[27,'Mas de uma coisa não podem escapar:'],[32,'FASE DE DESCARGA DE DADOS...']];
+let nome='';
+// Perguntas a meio: [segundo, pergunta, reação à resposta]
+const questions=[
+ [5,'Identifica-te. Quem está a ler isto?',a=>{nome=a.split(' ')[0];return 'Olá, '+nome+'. Estávamos à tua espera.'}],
+ [11,'Estão prontos? Respondam sim ou não.',a=>/^s/i.test(a)?'Óptimo, '+nome+'. É exactamente isso que queríamos ouvir.':'A resposta não importa, '+nome+'. Vai acontecer na mesma 😏'],
+ [23,'Quem acham que vai ser o primeiro alvo amanhã?',a=>'"'+a+'"... registado. Vamos lembrar-nos disso.'],
+ [30,'Para cancelar a descarga, escrevam a data de nascimento do Ezequiel, do Hélder e do Shabir:',a=>'Datas incorrectas. Acesso negado. A iniciar descarga...']
+];
+const endAnswers=['Mensagem recebida... vamos analisar com muita atenção 😏','Interessante. Isso não vai salvar-vos amanhã.','Anotado. Fase 3 em preparação...'];
+const ua=navigator.userAgent;const dev=/iPhone|iPad/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Mac/.test(ua)?'macOS':/Win/.test(ua)?'Windows':'Desconhecido';
+const lines=['[OK] Ligação segura estabelecida','[..] A contornar firewall','[OK] Permissões elevadas concedidas','[..] A indexar /DCIM/Camera','[..] A sincronizar /Contacts','[..] A desencriptar msgstore.db','[OK] Pacote enviado para servidor remoto','[..] A comprimir ficheiros','[..] A ler /Android/media/com.whatsapp','[OK] Checksum verificado'];
+const sizes=['GB de fotos','contactos','mensagens','conversas'],totals=[2.4,847,1290,63];
+let timer,typer,last=-1,shown='',elapsed=0,prev,paused=false,qi=0,pending=null,ended=false,n=0,log=[],alarmed=false,ac;
+
+// ---- Som e vibração ----
+function beep(f,d,v,type){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+const click=()=>beep(900+Math.random()*500,0.03,0.025);
+function alarm(){for(let i=0;i<6;i++)setTimeout(()=>beep(i%2?660:880,0.22,0.08,'sawtooth'),i*250);try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){}document.body.classList.add('alert');setTimeout(()=>document.body.classList.remove('alert'),1600)}
+
+// ---- Escrita letra a letra ----
+function typeTo(el,text,speed,done){clearInterval(typer);el.textContent='';let i=0;typer=setInterval(()=>{el.textContent=text.slice(0,++i);if(text[i-1]!==' ')click();if(i>=text.length){clearInterval(typer);done&&done()}},speed)}
+function say(msg,done){const c=$('chat');const base=c.textContent+(c.textContent?'\n':'')+'[TIME HÉLDER] ';let i=0;beep(520,0.12,0.05,'sine');const t=setInterval(()=>{c.textContent=base+msg.slice(0,++i);if(msg[i-1]!==' ')click();if(i>=msg.length){clearInterval(t);done&&done()}},40)}
+function ask(q){paused=true;pending=q;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}say(q[1],()=>{$('rform').hidden=false;$('rin').focus()})}
+$('rform').onsubmit=e=>{e.preventDefault();const v=$('rin').value.trim();if(!v)return;$('rin').value='';$('chat').textContent+='\n['+(nome?nome.toUpperCase():'NATUS')+'] '+v;
+ if(pending){const q=pending;pending=null;log.push(q[1]+' → '+v);$('rform').hidden=true;setTimeout(()=>say(q[2](v),()=>setTimeout(()=>{$('chat').textContent='';paused=false},2200)),700)}
+ else{log.push('Resposta final → '+v);$('wa').hidden=false;setTimeout(()=>say(endAnswers[Math.min(n++,endAnswers.length-1)]),800)}};
+function openReply(){$('chat').textContent='';setTimeout(()=>say('Têm alguma coisa a dizer em vossa defesa?',()=>{$('rform').hidden=false;$('rin').focus()}),600);if(log.length)$('wa').hidden=false}
+$('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Respostas dos Natus ao Time Hélder'+(nome?' ('+nome+')':'')+':\n'+log.join('\n')),'_blank');
+function finish(){ended=true;clearInterval(timer);$('final').hidden=false;$('signature').hidden=false;$('msg').style.textAlign='center';$('log').hidden=true;$('bar').hidden=true;$('transfers').hidden=true;$('rform').hidden=true;beep(440,0.5,0.06,'sine');typeTo($('msg'),'AMANHÃ CONTINUAMOS...',70,openReply)}
+function updateData(t){for(let i=0;i<4;i++){let p=Math.max(0,Math.min(100,Math.floor((t-32-i*4)*100/16)));$('data'+i).value=p;let v=totals[i]*p/100;$('pct'+i).textContent=p+'% · '+(i==0?v.toFixed(1):Math.floor(v))+' '+sizes[i]}}
+function tick(){const now=performance.now();if(!paused)elapsed+=now-prev;prev=now;let t=Math.floor(elapsed/1000);
+ $('transfers').hidden=t<32;updateData(t);if(t>=32&&!alarmed){alarmed=true;alarm()}if(t>=60){finish();return}$('bar').value=t;
+ const s=scenes.filter(s=>s[0]<=t).pop()[1];if(s!==shown){shown=s;typeTo($('msg'),s,55)}
+ if(!paused&&qi<questions.length&&t>=questions[qi][0])ask(questions[qi++]);
+ if(t!==last){last=t;$('log').textContent+='\n'+(paused?'[..] A aguardar resposta':lines[(t*3)%lines.length])+' :: 0x'+(t*7919+48879).toString(16).padStart(8,'0');$('log').scrollTop=$('log').scrollHeight}}
+
+// ---- Arranque com toque ----
+async function begin(){
+ const h=new Date();const L=$('log');
+ L.textContent='[OK] Dispositivo detectado: '+dev+' · '+screen.width+'x'+screen.height+'\n[OK] Idioma: '+(navigator.language||'pt')+' · Hora local: '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0');
+ try{if(navigator.getBattery){const b=await navigator.getBattery();L.textContent+='\n[OK] Bateria: '+Math.round(b.level*100)+'%'+(b.charging?' (a carregar)':'')}}catch(e){}
+ window.addEventListener('beforeunload',e=>{if(!ended){e.preventDefault();e.returnValue=''}});
+ prev=performance.now();timer=setInterval(tick,250);tick();
+}
+// Som e ecrã inteiro só podem ligar depois do primeiro toque (regra dos navegadores)
+function wake(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ try{const d=document.documentElement;if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}}
+document.addEventListener('pointerdown',wake);document.addEventListener('keydown',wake);
+
+// ---- "Tem a certeza?" em série ----
+const certeza=['Tem a certeza que quer sair?','Tem mesmo a certeza?','Tem a certeza absoluta?','Tem a CERTEZA?','A sério? Tem a certeza?','Pense bem... tem a certeza?','Tem a certeza que tem a certeza?','Última vez: TEM A CERTEZA?'];let ci=0;
+function showQ(){$('mq').textContent=certeza[ci];beep(300,0.15,0.06,'sawtooth');const b=$('btns');if(Math.random()<.5)b.style.flexDirection='row-reverse';else b.style.flexDirection='row'}
+$('sair').onclick=()=>{if(ended)return;ci=0;$('modal').hidden=false;showQ()};
+$('nn').onclick=()=>{$('modal').hidden=true;$('log').textContent+='\n[OK] Utilizador decidiu ficar. Boa escolha.'};
+$('ys').onclick=()=>{ci++;if(ci<certeza.length){showQ();return}$('mq').textContent='SAÍDA BLOQUEADA. A transferência continua...';$('btns').style.visibility='hidden';alarm();setTimeout(()=>{$('modal').hidden=true;$('btns').style.visibility='visible'},2500)};
+
+// ---- Se saírem e voltarem ----
+let fugiu=false;document.addEventListener('visibilitychange',()=>{if(ended)return;if(document.hidden){fugiu=true;return}
+ if(fugiu){fugiu=false;alarm();$('log').textContent+='\n[!!] Tentativa de fuga detectada. Sessão mantida.';say('Pensavas que podias fugir'+(nome?', '+nome:'')+'? A transferência continuou.')}});
+
+begin();
+</script></html>
